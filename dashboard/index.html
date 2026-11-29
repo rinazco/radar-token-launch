@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-top">
+    <h1>Token Launch Radar</h1>
+    <span class="badge" id="asof"></span>
+  </div>
+  <p class="tagline">Every protocol in the sealed DefiLlama snapshot that records no token yet,
+  ranked by what its launch would be worth — with the model shown, the blind-test
+  numbers stated, and a costed farm plan for every row.</p>
+  <div class="stat-grid" id="stats"></div>
+  <div class="model-line" id="model-line"></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Radar board</button>
+  <button data-tab="live">Live tokens (comps)</button>
+  <button data-tab="aside">Set aside</button>
+  <button data-tab="model">Model &amp; validation</button>
+</nav>
+
+<section id="tab-board">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name or slug…">
+    <select id="f-cat"><option value="">All categories</option></select>
+    <select id="f-chain"><option value="">All chains</option></select>
+    <label class="chk"><input type="checkbox" id="f-watch"> Watchlist only (TVL ≥ $50M)</label>
+    <select id="f-sort">
+      <option value="rank">Sort: implied value</option>
+      <option value="expected">Sort: expected value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="age">Sort: age</option>
+      <option value="net">Sort: net at chosen capital</option>
+    </select>
+    <select id="f-cap">
+      <option value="500">Capital $500</option>
+      <option value="1000">Capital $1,000</option>
+      <option value="2500" selected>Capital $2,500</option>
+      <option value="10000">Capital $10,000</option>
+      <option value="100000">Capital $100,000</option>
+    </select>
+    <select id="f-share">
+      <option value="0.05">Airdrop share 5%</option>
+      <option value="0.1" selected>Airdrop share 10%</option>
+      <option value="0.2">Airdrop share 20%</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="table-wrap">
+    <table id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th>Chain</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Age</th><th class="num">Implied value</th>
+        <th class="num">Odds</th><th class="num">Expected</th><th class="num">Net</th><th>Verdict</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="foot">Net and verdict recompute live from the capital and airdrop-share controls:
+  reward = expected value × airdrop share × your slice of the farmer pool (your capital against
+  competing capital assumed at 2% of TVL); net = reward − capital − gas. Click any row for the
+  full model breakdown, sensitivity table and farm plan.</p>
+</section>
+
+<section id="tab-live" hidden>
+  <p class="count" id="live-count"></p>
+  <div class="table-wrap">
+    <table id="live-table">
+      <thead><tr>
+        <th>Protocol</th><th>Symbol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">Market cap</th><th class="num">MCap / TVL</th><th>In comps fit</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="foot">These protocols already record a token. They are never ranked on the board;
+  the cleaned subset marked “yes” is the comparable set the valuation curve is fitted on.</p>
+</section>
+
+<section id="tab-aside" hidden>
+  <p class="count" id="aside-count"></p>
+  <div class="table-wrap">
+    <table id="aside-table">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th>Why it is not ranked</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="foot">Pre-token by record, but a wrapped, staked, bridged, versioned or exchange product
+  of value that already trades — ranking it would double-count someone else's token.</p>
+</section>
+
+<section id="tab-model" hidden>
+  <div class="model-body" id="model-body"></div>
+</section>
+
+<div id="detail" hidden>
+  <div class="detail-card">
+    <button id="detail-close" aria-label="Close">×</button>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
